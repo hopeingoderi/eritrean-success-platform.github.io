@@ -395,3 +395,45 @@
         margin-top: 32px;
     }
 }
+
+
+/* D.9.4 - Compact dashboard welcome card */
+.dashboard-layout .dashboard-welcome {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 28px;
+}
+
+.dashboard-welcome > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.dashboard-layout .dashboard-welcome #logout {
+    width: auto;
+    min-width: 112px;
+    min-height: 44px;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 10px 18px;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+@media (max-width: 480px) {
+    .dashboard-layout .dashboard-welcome {
+        flex-wrap: wrap;
+        padding: 20px;
+        gap: 16px;
+    }
+
+    .dashboard-welcome > div {
+        flex-basis: 100%;
+    }
+
+    .dashboard-layout .dashboard-welcome #logout {
+        width: auto;
+        min-width: 112px;
+    }
+}
