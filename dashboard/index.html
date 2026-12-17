@@ -1,7 +1,170 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>Your member dashboard | RiseEritrea</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/assets/membership.css"><script src="/assets/membership.js" defer></script></head><body data-page="dashboard"><header class="header wrap"><a class="brand" href="/"><span class="brand-name">Rise<span>Eritrea</span></span><span class="brand-tagline">ALL IN ONE</span></a><nav><a href="/">Home</a><a href="/login/">Sign in</a><a href="/register/">Join</a></nav></header><main class="wrap member-layout"><aside><p class="eyebrow">YOUR NEXT CHAPTER</p><h1>Learn. Grow.<br><em>Rise.</em></h1><p>One platform. A brighter future.</p></aside><section class="member-card"><p class="eyebrow">MEMBERSHIP</p><h2>Your member dashboard</h2><p>Your account at a glance.</p><p id="status" role="status" aria-live="polite"></p><noscript>JavaScript is required. Account actions are disabled.</noscript><div id="profile" hidden><h3 id="name"></h3><p id="email"></p><p id="role"></p><p id="verified"></p>
-<div id="verification-panel" hidden>
-  <p>Please verify your email address to complete your membership.</p>
-  <button id="resend-verification" type="button" class="button primary">
-    Resend verification email
-  </button>
-</div><button id="logout" class="button secondary">Sign out</button><p>Learning resources are coming soon.</p></div><a href="/login/">Sign in</a></section></main><footer class="wrap"><span>RiseEritrea · All in one</span><a href="/">Back to home</a></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta name="robots" content="noindex">
+
+    <title>Member Dashboard | RiseEritrea</title>
+
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/assets/membership.css">
+
+    <script src="/assets/membership.js" defer></script>
+</head>
+
+<body data-page="dashboard">
+
+<header class="header wrap">
+    <a class="brand" href="/">
+        <span class="brand-name">Rise<span>Eritrea</span></span>
+        <span class="brand-tagline">ALL IN ONE</span>
+    </a>
+
+    <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/dashboard/">Dashboard</a>
+    </nav>
+</header>
+
+<main class="wrap dashboard-layout">
+
+    <section class="dashboard-heading">
+        <p class="eyebrow">YOUR PERSONAL LEARNING SPACE</p>
+        <h1>My Dashboard</h1>
+        <p>Learn. Grow. Rise. Your future starts here.</p>
+    </section>
+
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <noscript>
+        JavaScript is required to access your account.
+    </noscript>
+
+    <div id="profile" hidden>
+
+        <section class="dashboard-welcome">
+            <div>
+                <p class="eyebrow">WELCOME BACK</p>
+                <h2 id="name"></h2>
+                <p>We are happy to have you here.</p>
+            </div>
+
+            <button id="logout"
+                    type="button"
+                    class="button secondary">
+                Sign out
+            </button>
+        </section>
+
+        <section class="dashboard-account">
+            <p class="eyebrow">MEMBERSHIP STATUS</p>
+            <h3 id="verified"></h3>
+            <p>Account role: <span id="role"></span></p>
+            <p id="email"></p>
+        </section>
+
+        <div id="verification-panel" hidden>
+            <p>Please verify your email address to complete your membership.</p>
+
+            <button id="resend-verification"
+                    type="button"
+                    class="button primary">
+                Resend verification email
+            </button>
+        </div>
+
+        <section class="dashboard-stats"
+                 aria-label="Learning statistics">
+
+            <article class="dashboard-stat">
+                <strong>&mdash;</strong>
+                <span>My courses</span>
+            </article>
+
+            <article class="dashboard-stat">
+                <strong>&mdash;</strong>
+                <span>Completed courses</span>
+            </article>
+
+            <article class="dashboard-stat">
+                <strong>&mdash;</strong>
+                <span>Certificates</span>
+            </article>
+
+        </section>
+
+        <p class="dashboard-note">
+            Learning statistics will become available
+            when the learning modules are connected.
+        </p>
+
+        <section class="dashboard-learning">
+
+            <p class="eyebrow">DISCOVER YOUR POTENTIAL</p>
+            <h2>Your learning opportunities</h2>
+
+            <div class="dashboard-grid">
+
+                <article class="dashboard-module">
+                    <span class="module-number">01</span>
+                    <h3>Learning Academy</h3>
+                    <p>Expand your knowledge and develop new skills.</p>
+                    <span class="module-status">Coming soon</span>
+                </article>
+
+                <article class="dashboard-module">
+                    <span class="module-number">02</span>
+                    <h3>Language Academy</h3>
+                    <p>Learn German, English and French.</p>
+                    <span class="module-status">Coming soon</span>
+                </article>
+
+                <article class="dashboard-module">
+                    <span class="module-number">03</span>
+                    <h3>Computer Academy</h3>
+                    <p>Build your digital and technology skills.</p>
+                    <span class="module-status">Coming soon</span>
+                </article>
+
+                <article class="dashboard-module">
+                    <span class="module-number">04</span>
+                    <h3>Career &amp; Growth</h3>
+                    <p>Prepare for your professional future.</p>
+                    <span class="module-status">Coming soon</span>
+                </article>
+
+                <article class="dashboard-module">
+                    <span class="module-number">05</span>
+                    <h3>My Certificates</h3>
+                    <p>Discover and celebrate your achievements.</p>
+                    <span class="module-status">Coming soon</span>
+                </article>
+
+                <article class="dashboard-module">
+                    <span class="module-number">06</span>
+                    <h3>Account Settings</h3>
+                    <p>Manage your personal membership.</p>
+                    <span class="module-status">Coming soon</span>
+                </article>
+
+            </div>
+        </section>
+
+    </div>
+
+    <div class="dashboard-navigation">
+        <a href="/login/">Go to sign in</a>
+        <a href="/">Back to home</a>
+    </div>
+
+</main>
+
+<footer class="wrap">
+    <span>RiseEritrea 2.0 &middot; All in one</span>
+    <span>Learn. Grow. Rise.</span>
+</footer>
+
+</body>
+</html>
