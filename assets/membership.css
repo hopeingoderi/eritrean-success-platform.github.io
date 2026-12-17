@@ -1,0 +1,73 @@
+.member-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,80px);align-items:center;padding-block:64px;min-height:70vh}.member-layout aside p{color:var(--muted)}.member-card{background:linear-gradient(145deg,#142638,#0e1e30);border:1px solid var(--border);border-radius:22px;padding:clamp(20px,4vw,42px);min-width:0}.member-card p{color:var(--muted);overflow-wrap:anywhere}.member-card form{display:grid;gap:10px}.member-card label{font-weight:600;font-size:14px}.member-card input{width:100%;background:#081525;border:1px solid #526478;border-radius:8px;color:var(--white);padding:12px;font:inherit;margin-bottom:6px}.member-card input:focus-visible,.member-card button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.member-card button{font-family:inherit;cursor:pointer;border:1px solid var(--border);margin-top:8px}.member-card button:disabled{opacity:.55;cursor:not-allowed;transform:none}.member-card a{color:var(--primary);text-decoration:underline}.links{margin-top:20px}#status:not(:empty){border-left:3px solid var(--gold);padding:10px;background:#081525}#profile[hidden]{display:none}@media(max-width:800px){.member-layout{grid-template-columns:1fr;padding-block:32px}.member-layout aside h1{font-size:48px}.member-layout aside p:last-child{margin-bottom:0}}
+
+/* Membership layout refinement */
+.member-layout {
+    padding-block: 40px;
+    align-items: start;
+}
+
+.member-layout aside {
+    padding-block: 24px;
+}
+
+.member-card {
+    box-shadow: 0 20px 60px rgba(0,0,0,.18);
+}
+
+.member-card input {
+    box-sizing: border-box;
+    min-height: 48px;
+}
+
+.member-card button {
+    min-height: 46px;
+}
+
+#verification-panel {
+    padding: 18px;
+    margin-block: 20px;
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    background: rgba(212,180,119,.06);
+}
+
+#verification-panel[hidden],
+#profile[hidden] {
+    display: none;
+}
+
+@media (max-width: 800px) {
+    .member-layout {
+        gap: 20px;
+        padding-block: 20px;
+    }
+
+    .member-layout aside {
+        padding-block: 0;
+    }
+
+    .member-layout aside h1 {
+        font-size: clamp(28px,6vw,40px);
+        line-height: 1.1;
+        margin-block: 8px;
+    }
+
+    .member-layout aside .eyebrow {
+        display: none;
+    }
+
+    .member-card {
+        padding: 24px;
+        border-radius: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .member-card {
+        padding: 18px;
+    }
+
+    .member-card button {
+        width: 100%;
+    }
+}
