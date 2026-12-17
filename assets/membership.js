@@ -59,7 +59,19 @@ else if(form){
  }catch(e){say(e instanceof Error?e.message:'Request failed.');}finally{button.disabled=['verify-email','reset-password'].includes(page)&&!token;}
  });
 }
-if(page==='dashboard'&&!preview){(async()=>{try{const {data:{user}}=await request('/me');for(const [id,value] of Object.entries({name:[user.firstName,user.lastName].filter(Boolean).join(' '),email:user.email,role:user.role,verified:user.emailVerified?'Email verified':'Email verification pending'}))document.getElementById(id).textContent=value;document.querySelector('#profile').hidden=false;
+if(page==='dashboard'&&!preview){(async()=>{try{const {data:{user}}=await request('/me');for(const [id,value] of Object.entries({name:[user.firstName,user.lastName].filter(Boolean).join(' '),email:user.email,role:user.role,verified:user.emailVerified?'Email verified':'Email verification pending'}))document.getElementById(id).textContent=value;const avatar = document.querySelector('.premium-avatar');
+
+if (avatar) {
+    const initials = [user.firstName, user.lastName]
+        .filter(value => typeof value === 'string' && value.trim())
+        .map(value => Array.from(value.trim())[0])
+        .join('')
+        .toUpperCase();
+
+    avatar.textContent = initials || 'RE';
+}
+
+document.querySelector('#profile').hidden=false;
 
 const verificationPanel = document.querySelector('#verification-panel');
 const resendButton = document.querySelector('#resend-verification');
