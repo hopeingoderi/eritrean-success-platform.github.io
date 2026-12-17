@@ -2,14 +2,22 @@
 const page=document.body.dataset.page, status=document.querySelector('#status'), form=document.querySelector('#action');
 const api='https://api.rise.michaeltech.ch/api/auth';
 const say=s=>{status.textContent=s};
-const preview=true; // Keep account actions disabled until controlled production testing is approved.
+let pilotKey = '';
+
+try {
+  pilotKey = sessionStorage.getItem('rise_membership_test_key') || '';
+} catch {
+  pilotKey = '';
+}
+
+const preview = !/^[a-f0-9]{64}$/.test(pilotKey);
 let token='';
 if(['verify-email','reset-password'].includes(page)){
  token=new URLSearchParams(location.hash.slice(1)).get('token')||'';
- history.replaceState(null,'',location.pathname);
+ if(!preview) history.replaceState(null,'',location.pathname);
 }
 async function request(path,body){
- const r=await fetch(api+path,{method:body===undefined?'GET':'POST',credentials:'include',cache:'no-store',redirect:'error',headers:body===undefined?{}:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)});
+ const r=await fetch(api+path,{method:body===undefined?'GET':'POST',credentials:'include',cache:'no-store',redirect:'error',headers:body===undefined?{'X-Membership-Test-Key':pilotKey}:{'Content-Type':'application/json','X-Membership-Test-Key':pilotKey},body:body===undefined?undefined:JSON.stringify(body)});
  if(!r.ok){const err=new Error(r.status===503?'Membership is temporarily unavailable.':r.status===429?'Too many requests. Please try later.':'Request unsuccessful. Check your details and try again.');err.status=r.status;throw err;}
  return r.json();
 }
@@ -18,7 +26,13 @@ else if(form){
  const button=form.querySelector('button');
  if(['verify-email','reset-password'].includes(page)&&!token){say('Open the link from your email.');}else button.disabled=false;
  form.addEventListener('submit',async event=>{
- event.preventDefault();button.disabled=true;
+ event.preventDefault();
+ if(button.disabled || preview) return;
+ if(['verify-email','reset-password'].includes(page)&&!token){
+   say('Open the link from your email.');
+   return;
+ }
+ button.disabled=true;
  const f=Object.fromEntries(new FormData(form));
  try{
  if(f.password&&new TextEncoder().encode(f.password).length>72)throw new Error('Password must not exceed 72 UTF-8 bytes.');
