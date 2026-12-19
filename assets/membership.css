@@ -437,3 +437,264 @@
         min-width: 112px;
     }
 }
+
+/* D.15 - Premium membership experience */
+
+.member-card form[hidden],
+.member-card [hidden] {
+    display: none !important;
+}
+
+.password-field {
+    position: relative;
+    min-width: 0;
+}
+
+.member-card .password-field input {
+    padding-right: 56px;
+}
+
+.member-card .password-toggle {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+    margin: 0;
+    padding: 8px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: 0;
+    color: #aabbd0;
+    cursor: pointer;
+}
+
+.password-toggle:hover {
+    color: #54d6a0;
+}
+
+.password-toggle svg {
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+}
+
+.password-requirements {
+    display: grid;
+    gap: 7px;
+    padding: 14px;
+    margin: 4px 0 12px;
+    background: #081525;
+    border: 1px solid #294052;
+    border-radius: 10px;
+    list-style: none;
+}
+
+.password-requirements li {
+    color: #aabbd0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.password-requirements li::before {
+    content: "\25CB";
+    margin-right: 8px;
+}
+
+.password-requirements li.is-valid {
+    color: #54d6a0;
+}
+
+.password-requirements li.is-valid::before {
+    content: "\2713";
+}
+
+.password-match {
+    font-size: 13px;
+    color: #aabbd0;
+    margin: 0 0 8px;
+}
+
+.password-match.is-valid {
+    color: #54d6a0;
+}
+
+.password-match.is-invalid {
+    color: #fca5a5;
+}
+
+.registration-success {
+    padding: 24px;
+    margin-block: 20px;
+    border: 1px solid rgba(84,214,160,.35);
+    border-radius: 16px;
+    background: linear-gradient(145deg,#12352f,#112437);
+    text-align: center;
+}
+
+.registration-success h3 {
+    color: #54d6a0;
+    font-size: 26px;
+    margin-bottom: 14px;
+}
+
+.registration-success p {
+    line-height: 1.7;
+}
+
+.registration-success .button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 16px;
+}
+
+
+/* Hide empty membership status messages */
+.member-card #status:empty {
+    display: none;
+}
+
+
+/* D.15.3 - Premium membership visual experience */
+
+.rise-journey {
+    margin-top: 30px;
+    max-width: 520px;
+    animation: riseReveal .7s ease-out both;
+}
+
+.rise-journey-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 24px;
+}
+
+.rise-journey-art .rise-float {
+    animation: riseFloat 5s ease-in-out infinite;
+}
+
+.rise-feature-grid {
+    display: grid;
+    gap: 12px;
+}
+
+.rise-feature {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid rgba(84,214,160,.16);
+    border-radius: 14px;
+    background: linear-gradient(
+        135deg,
+        rgba(20,38,56,.85),
+        rgba(18,53,47,.25)
+    );
+    transition: border-color .25s,
+                transform .25s,
+                box-shadow .25s;
+}
+
+.rise-feature:hover {
+    transform: translateY(-3px);
+    border-color: rgba(84,214,160,.5);
+    box-shadow: 0 8px 28px rgba(84,214,160,.08);
+}
+
+.rise-feature-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: rgba(84,214,160,.10);
+    color: #54d6a0;
+}
+
+.rise-feature-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.rise-feature h3 {
+    color: #f1f5f9;
+    font-size: 16px;
+    line-height: 1.4;
+    margin: 0 0 4px;
+}
+
+.rise-feature p {
+    color: #aabbd0;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.member-layout aside .rise-journey-footer {
+    color: #d4b477;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-align: center;
+    margin-top: 24px;
+}
+
+@keyframes riseReveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes riseFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@media (max-width: 800px) {
+    .rise-journey {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rise-journey,
+    .rise-journey-art .rise-float {
+        animation: none;
+    }
+
+    .rise-feature {
+        transition: none;
+    }
+
+    .rise-feature:hover {
+        transform: none;
+    }
+}
+
+
+/* D.15.6 - Required registration fields */
+
+.required-mark {
+    color: #d4b477;
+    font-weight: 700;
+    margin-left: 3px;
+}
+
+.member-card .required-note {
+    font-size: 12px;
+    color: #aabbd0;
+    margin: 12px 0 20px;
+}
